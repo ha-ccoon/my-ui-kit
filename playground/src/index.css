@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* 라이브러리 디자인 토큰 (개발 중엔 소스에서 직접) */
+@import "../../src/styles.css";
+
+/* 라이브러리 컴포넌트의 Tailwind 클래스를 스캔 대상에 포함 */
+@source "../../src";
