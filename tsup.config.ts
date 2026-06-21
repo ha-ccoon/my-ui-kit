@@ -16,6 +16,8 @@ export default defineConfig({
   entry: {
     "core/index": "src/core/index.ts",
     "ui/index": "src/components/ui/index.ts",
+    "google-login/client/index": "src/google-login/client/index.ts",
+    "google-login/server/index": "src/google-login/server/index.ts",
   },
   format: ["esm", "cjs"],
   dts: true,

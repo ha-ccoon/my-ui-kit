@@ -59,4 +59,42 @@ pnpm --filter playground dev   # 컴포넌트 미리보기(Vite, 소스 직접 H
 |--------|------|
 | `my-ui-kit/core` | `cn()` 등 공용 유틸 |
 | `my-ui-kit/ui` | shadcn 기반 primitive (`Button` 등) |
+| `my-ui-kit/google-login` | 구글 로그인 client (Provider · Button · hook) |
+| `my-ui-kit/google-login/server` | 구글 로그인 server (`verifyGoogleToken`) |
 | `my-ui-kit/styles.css` | 디자인 토큰 (Tailwind v4) |
+
+## 모듈: google-login
+
+프론트 전용 + 서버는 순수 검증 함수. **Client ID 하나만 env로, 버튼은 한 줄.**
+추가 설치(로그인 쓰는 프로젝트만): `npm i @react-oauth/google`
+
+### Client
+
+```tsx
+import { GoogleAuthProvider, GoogleLoginButton, useGoogleAuth } from "my-ui-kit/google-login";
+
+// 앱 최상단에서 한 번 (clientId는 소비처 env에서 주입)
+<GoogleAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+  <App />
+</GoogleAuthProvider>;
+
+// 어디서든 한 줄
+<GoogleLoginButton onSuccess={(res) => sendToBackend(res.accessToken)} />;
+
+// 커스텀 UI가 필요하면 hook
+const { user, signIn, signOut, isLoading } = useGoogleAuth();
+```
+
+`onSuccess`는 `{ user, accessToken }`을 준다. `user`는 즉시 표시용, `accessToken`은 백엔드 검증용.
+
+### Server (프레임워크 비종속, 의존성 0)
+
+```ts
+import { verifyGoogleToken } from "my-ui-kit/google-login/server";
+
+// 내 API 라우트 안에서
+const user = await verifyGoogleToken(accessToken, { clientId: process.env.GOOGLE_CLIENT_ID });
+// user(GoogleUser)를 DB에 저장 / 세션·쿠키 생성은 프로젝트가 직접
+```
+
+> 주의: Google Cloud OAuth 클라이언트의 "승인된 JavaScript 원본"에 사용하는 도메인(개발 시 `http://localhost:5173` 등)을 등록해야 실제 로그인 흐름이 동작한다.

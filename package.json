@@ -25,6 +25,16 @@
       "import": "./dist/ui/index.js",
       "require": "./dist/ui/index.cjs"
     },
+    "./google-login": {
+      "types": "./dist/google-login/client/index.d.ts",
+      "import": "./dist/google-login/client/index.js",
+      "require": "./dist/google-login/client/index.cjs"
+    },
+    "./google-login/server": {
+      "types": "./dist/google-login/server/index.d.ts",
+      "import": "./dist/google-login/server/index.js",
+      "require": "./dist/google-login/server/index.cjs"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {
@@ -33,11 +43,15 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
+    "@react-oauth/google": ">=0.12",
     "react": ">=18",
     "react-dom": ">=18"
   },
   "peerDependenciesMeta": {
     "react-dom": {
+      "optional": true
+    },
+    "@react-oauth/google": {
       "optional": true
     }
   },
@@ -48,6 +62,7 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@react-oauth/google": "^0.13.5",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "react": "^19.2.7",
